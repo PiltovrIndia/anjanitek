@@ -945,7 +945,7 @@ Container(
                     onTap: () async {
                         // await launch('https://www.anjanitiles.com/assets/img/about/anjanitek.mp4');
                         if (!await launchUrl(Uri.parse('https://www.anjanitiles.com/assets/img/about/anjanitek.mp4'), mode: LaunchMode.inAppBrowserView)) {
-                          print('Launched');
+                          // print('Launched');
                         }
                          
                       },
@@ -1023,7 +1023,7 @@ Container(
                     onTap: () async {
                         // await launch('https://www.anjanitiles.com/assets/img/about/vennar.mp4');
                         if (!await launchUrl(Uri.parse('https://www.anjanitiles.com/assets/img/about/vennar.mp4'), mode: LaunchMode.inAppBrowserView)) {
-                          print('Launched');
+                          // print('Launched');
                         }
                       },
                     child: Stack(

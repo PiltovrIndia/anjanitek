@@ -10,6 +10,8 @@ import 'package:anjanitek/modals/users.dart';
 import 'package:anjanitek/utils/api_urls.dart';
 import 'package:anjanitek/utils/database_helper.dart';
 import 'package:anjanitek/utils/dotted_line.dart';
+import 'package:anjanitek/utils/globals.dart' as Globals;
+import 'package:anjanitek/utils/globals.dart' as globals;
 import 'package:anjanitek/utils/shimmer_text.dart';
 import 'package:anjanitek/utils/shopping_cart.dart';
 import 'package:anjanitek/utils/show_toast.dart';
@@ -401,12 +403,19 @@ class _DesignDetailsState extends State<DesignDetails> {
                 //   ],
                 // ),
 
-                role == Constants.guest
+                (role == Constants.guest)
                     ? const SizedBox(
                         height: 0,
                       )
-                    : _buildReservationFlow(context),
-
+                    : 
+                    (globals.showStock == 1) ?
+                    _buildReservationFlow(context) : sizedBox(0),
+Text(
+                      'Stock reservation is not available for your role.'+globals.showStock.toString(),
+                      style: GoogleFonts.inter(
+                          textStyle: Theme.of(context).textTheme.bodySmall,
+                          color: Colors.black54),
+                    ),
                 // const SizedBox(height: 16),
                 // _buildCartAction(context),
                 const SizedBox(height: 16),
@@ -1112,10 +1121,10 @@ class _DesignDetailsState extends State<DesignDetails> {
                         if (parsed != null) {
                           // capping for just standard and unlimited for premium as per new logic
                           // but I am making it stay uniform
-                          print('Parsed quantity: $parsed');
+                          // print('Parsed quantity: $parsed');
                           setSheetState(() {
                             totalRequestedQuantity = (selectedStockType == 'std' ? clampQty(parsed, standardStock) : parsed);
-                            print('Clamped quantity: $totalRequestedQuantity');
+                            // print('Clamped quantity: $totalRequestedQuantity');
                           });
                           // setSheetState(() {
                             // totalRequestedQuantity = parsed;
@@ -1609,6 +1618,7 @@ class _DealerSelectionSheetState extends State<_DealerSelectionSheet> {
     }
 
     try {
+      print('${APIUrls.user}${APIUrls.pass}/U2/$query/0/${widget.role}/${widget.adminId}');
       final result = await get(
         Uri.parse(
           APIUrls.getUrl(
@@ -1622,7 +1632,7 @@ class _DealerSelectionSheetState extends State<_DealerSelectionSheet> {
       if (!mounted || currentToken != _requestToken) {
         return;
       }
-
+print(result.body);
       final jsonString = jsonDecode(result.body);
       final jsonObject = jsonString as Map;
 

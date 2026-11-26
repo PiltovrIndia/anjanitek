@@ -53,10 +53,12 @@ class _OrdersAdminState extends State<OrdersAdmin> {
   List<String> statuses = [
     'All',
     'Submitted',
+    'InReview',
     'Approved',
     'Modified',
     'Cancelled',
-    'OutOfStock'
+    'OutOfStock',
+    'SaleOrder'
   ];
   List<Map<String, dynamic>> sorts = [
     {'label': 'Latest Created First', 'value': 'createdOn'},
@@ -146,10 +148,7 @@ class _OrdersAdminState extends State<OrdersAdmin> {
     }
 
   Future<List<CartItem>> _fetchReservations() async {
-    setState(() {
-      _isLoading = true;
-    });
-  print("${APIUrls.orders}${APIUrls.pass}/U0/$selectedStatus/$offset/$role/$id/$sortBy");
+  // print("${APIUrls.orders}${APIUrls.pass}/U0/$selectedStatus/$offset/$role/$id/$sortBy");
     final uri = Uri.parse(APIUrls.getUrl("${APIUrls.orders}${APIUrls.pass}/U0/$selectedStatus/$offset/$role/$id/$sortBy", {}));
     // final uri = Uri.parse(APIUrls.getUrl("${APIUrls.orders}${APIUrls.pass}/U0/$id/$sortBy", {}));
     final result = await get(uri, headers: {"Accept": "application/json"});
@@ -159,20 +158,12 @@ class _OrdersAdminState extends State<OrdersAdmin> {
       final showData = jsonObject['data'] as List;
 
       if (showData.isNotEmpty) {
-        setState(() {
-          _isLoading = false;
-        });
         return showData.map<CartItem>((json) => CartItem.fromJson(json)).toList();
       } else {
-        setState(() {
-          _isLoading = false;
-        });
-        return _orders;
+        return <CartItem>[];
       }
-
-      
     }
-    return _orders;
+    return <CartItem>[];
   }
 
   Future<void> _loadInitialReservations() async {
@@ -182,17 +173,19 @@ class _OrdersAdminState extends State<OrdersAdmin> {
       _hasMore = true;
       _orders = [];
     });
+    
 
     // final page = await _fetchReservations();
     final page = await getProductTagsAndFetchReservations();
     setState(() {
       _orders = page;
-      if (page.length < _limit) _hasMore = false;
+      // if (page.length < _limit) _hasMore = false;
       _isLoading = false;
     });
   }
 
   Future<void> _loadMore() async {
+    
     if (_isLoadingMore || !_hasMore || _isLoading) return;
     setState(() {
       _isLoadingMore = true;
@@ -201,7 +194,7 @@ class _OrdersAdminState extends State<OrdersAdmin> {
     final page = await _fetchReservations();
     setState(() {
       _orders.addAll(page);
-      if (page.length < _limit) _hasMore = false;
+      // if (page.length < _limit) _hasMore = false;
       _isLoadingMore = false;
     });
   }
@@ -569,7 +562,7 @@ class _OrdersAdminState extends State<OrdersAdmin> {
                     )
                   : sizedBox(0),
 
-              (reservation.status.toLowerCase() == 'approved' || reservation.status.toLowerCase() == 'modified' || reservation.status.toLowerCase() == 'rejected' || reservation.status.toLowerCase() == 'outofstock')
+              (reservation.status.toLowerCase() == 'approved' || reservation.status.toLowerCase() == 'modified' || reservation.status.toLowerCase() == 'rejected' || reservation.status.toLowerCase() == 'outofstock' || reservation.status.toLowerCase() == 'saleorder')
                   ? Text(
                       'On: ${DateFormat('d-MMM-yy hh:mm a', 'en_US').format(DateTime.tryParse(reservation.approvedOn ?? '')!)}',
                       style: GoogleFonts.inter(
@@ -733,7 +726,7 @@ class _OrdersAdminState extends State<OrdersAdmin> {
 
   Widget _buildList(List<CartItem> items) {
     if (items.isEmpty && !_isLoading) {
-      return const Center(child: Text('No reservations'));
+      return const Center(child: Text('No orders yet'));
     }
 
     // final groupedItems = _groupReservationsByCartId(items);
@@ -1283,6 +1276,8 @@ class _OrdersAdminState extends State<OrdersAdmin> {
       case 'rejected':
         return Colors.red.shade100;
       case 'outofstock':
+        return Colors.grey.shade200;
+      case 'saleorder':
         return Colors.grey.shade200;
       default:
         return Colors.grey.shade200;

@@ -55,10 +55,12 @@ class _OrdersState extends State<Orders> {
   List<String> statuses = [
     'All',
     'Submitted',
+    'InReview',
     'Approved',
     'Modified',
     'Cancelled',
-    'OutOfStock'
+    'OutOfStock',
+    'SaleOrder'
   ];
   late ScrollController _scrollController;
   bool _isLoading = false; // initial load
@@ -107,7 +109,7 @@ class _OrdersState extends State<Orders> {
     final page = await getProductTagsAndFetchReservations();
     setState(() {
       _orders = page;
-      if (page.length < _limit) _hasMore = false;
+      // if (page.length < _limit) _hasMore = false;
       _isLoading = false;
     });
   }
@@ -118,12 +120,17 @@ class _OrdersState extends State<Orders> {
       _isLoadingMore = true;
     });
     offset += _limit;
-    final page = await _fetchOrders();
-    setState(() {
-      _orders.addAll(page);
-      if (page.length < _limit) _hasMore = false;
-      _isLoadingMore = false;
-    });
+    try {
+      final page = await _fetchOrders();
+      setState(() {
+        _orders.addAll(page);
+        // if (page.length < _limit) _hasMore = false;
+      });
+    } finally {
+      setState(() {
+        _isLoadingMore = false;
+      });
+    }
   }
 
   Future<void> _onRefresh() async {
@@ -175,7 +182,7 @@ class _OrdersState extends State<Orders> {
     var jsonObject = jsonString as Map;
     if (jsonObject['status'] == 200) {
       var showData = jsonObject['data'] as List;
-      var total = jsonObject['count'] as int;
+      var total = (jsonObject['count'] as int?) ?? totalReservations;
 
       setState(() {
         totalReservations = total;
@@ -513,7 +520,7 @@ class _OrdersState extends State<Orders> {
                     )
                   : sizedBox(0),
 
-              (reservation.status.toLowerCase() == 'approved' || reservation.status.toLowerCase() == 'modified' || reservation.status.toLowerCase() == 'rejected' || reservation.status.toLowerCase() == 'outofstock')
+              (reservation.status.toLowerCase() == 'approved' || reservation.status.toLowerCase() == 'modified' || reservation.status.toLowerCase() == 'rejected' || reservation.status.toLowerCase() == 'outofstock' || reservation.status.toLowerCase() == 'saleorder')
                   ? Text(
                       'On: ${DateFormat('d-MMM-yy hh:mm a', 'en_US').format(DateTime.tryParse(reservation.approvedOn ?? '')!)}',
                       style: GoogleFonts.inter(
@@ -746,6 +753,8 @@ class _OrdersState extends State<Orders> {
       case 'rejected':
         return Colors.red.shade200;
       case 'outofstock':
+        return Colors.grey.shade200;
+      case 'saleorder':
         return Colors.grey.shade200;
       default:
         return Colors.grey.shade200;

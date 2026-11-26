@@ -804,7 +804,7 @@ Widget invoiceCard(int position){
               
               try {
                   if (!await launchUrl(Uri.parse('https://firebasestorage.googleapis.com/v0/b/anjanitek-communications.firebasestorage.app/o/receipt%2F'+paymentsList[position].particular!+'?alt=media'), mode: LaunchMode.externalApplication)) {
-                    print('Launched');
+                    // print('Launched');
                   }
                   } catch (e) {
                   print('Error opening PDF: $e');

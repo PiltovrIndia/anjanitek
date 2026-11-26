@@ -192,9 +192,9 @@ class _BalanceConfirmationState extends State<BalanceConfirmation> {
 
         confirmationObj.media = "${id}${DateFormat('dd-MM-yyyy').format(_selectedDate)}.webp";
       });
-      print('Image uploaded: $_imageUrl');
+      // print('Image uploaded: $_imageUrl');
     } catch (e) {
-      print('Failed to upload image: $e');
+      // print('Failed to upload image: $e');
     } finally {
       setState(() {
         _isUploading = false;
@@ -213,9 +213,9 @@ class _BalanceConfirmationState extends State<BalanceConfirmation> {
         });
         
         // API call
-        print("${APIUrls.confirmations}${APIUrls.pass}/C5/${confirmationObj.eventId}/${confirmationObj.anjaniAmount}/${confirmationObj.confirmationOn}/${confirmationObj.dealer}/${_amountController.text}/No/${_transactionIdController.text.trim()}/$imgName");
+        // print("${APIUrls.confirmations}${APIUrls.pass}/C5/${confirmationObj.eventId}/${confirmationObj.anjaniAmount}/${confirmationObj.confirmationOn}/${confirmationObj.dealer}/${_amountController.text}/No/${_transactionIdController.text.trim()}/$imgName");
         var result = await get(Uri.parse(APIUrls.getUrl("${APIUrls.confirmations}${APIUrls.pass}/C5/${confirmationObj.eventId}/${confirmationObj.anjaniAmount}/${confirmationObj.confirmationOn}/${confirmationObj.dealer}/${_amountController.text}/No/${_transactionIdController.text.trim()}/$imgName", {})), headers: {"Accept": "application/json"});
-        print(result.body);
+        // print(result.body);
         // Decode the JSON string into a Map using the jsonDecode function
         var jsonString = jsonDecode(result.body); 
         

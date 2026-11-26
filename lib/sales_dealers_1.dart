@@ -296,8 +296,8 @@ class _SalesDealers1State extends State<SalesDealers1> {
       targetsLoading = true;
     });
       
-      print("${APIUrls.targets}${APIUrls.pass}/T1/${DateTime.now().year}-${DateTime.now().month}-01/$ids");
-      var result = await get(Uri.parse(APIUrls.getUrl("${APIUrls.targets}${APIUrls.pass}/T1/${DateTime.now().year}-${DateTime.now().month}-01/$ids", {})), headers: {"Accept": "application/json"});
+      // print("${APIUrls.targets}${APIUrls.pass}/T1/${DateTime.now().year}-${DateTime.now().month}-01/$ids");
+      var result = await get(Uri.parse(APIUrls.getUrl("${APIUrls.targets}${APIUrls.pass}/T1/${DateTime.now().year}-${DateTime.now().month.toString().padLeft(2, '0')}-01/$ids", {})), headers: {"Accept": "application/json"});
        
       // get the result body which is JSON
       var jsonString = jsonDecode(result.body); 

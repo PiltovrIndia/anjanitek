@@ -342,9 +342,9 @@ class _ProfileState extends State<Profile> with TickerProviderStateMixin {
         // 'https://firebasestorage.googleapis.com/v0/b/anjanitek-communications.firebasestorage.app/o/$id.webp?alt=media';
         // imgName = "${id}-${DateFormat('dd-MM-yyyy').format(_selectedDate)}.webp";
       });
-      print('Image uploaded: $_imageUrl');
+      // print('Image uploaded: $_imageUrl');
     } catch (e) {
-      print('Failed to upload image: $e');
+      // print('Failed to upload image: $e');
     } finally {
       setState(() {
         _isUploading = false;

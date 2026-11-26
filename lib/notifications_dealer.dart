@@ -161,7 +161,7 @@ class _NotificationsDealerState extends State<NotificationsDealer> with TickerPr
           };
 
         // API call
-        print("${APIUrls.messaging}${APIUrls.pass}/2/$id/$sentAt/$offset");
+        // print("${APIUrls.messaging}${APIUrls.pass}/2/$id/$sentAt/$offset");
         var result = await get(Uri.parse(APIUrls.getUrl("${APIUrls.messaging}${APIUrls.pass}/2/$id/$sentAt/$offset", queryParams)), headers: {"Accept": "application/json"});
         // print(result.body);
         // Decode the JSON string into a Map using the jsonDecode function

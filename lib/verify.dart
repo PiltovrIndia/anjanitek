@@ -333,11 +333,23 @@ class _VerificationState extends State<Verification>
 
         // query parameters
         Map<String, String> queryParams = {};
-        var result = await get(
-            Uri.parse(Uri.encodeFull(APIUrls.getUrl(
-                "${APIUrls.user}/${APIUrls.pass}/U1/${user.id}/$playerId",
-                queryParams))),
-            headers: {"Accept": "application/json"});
+        Response result;
+        try {
+          result = await get(
+              Uri.parse(Uri.encodeFull(APIUrls.getUrl(
+                  "${APIUrls.user}${APIUrls.pass}/U1/${user.id}/$playerId",
+                  queryParams))),
+              headers: {"Accept": "application/json"});
+        } catch (e) {
+          if (mounted) {
+            setState(() {
+              isLoading = false;
+              verifyOTPLoading = false;
+              errorMsg = 'Network error. Please check your connection and try again';
+            });
+          }
+          return;
+        }
         // print("${APIUrls.user}/${APIUrls.pass}/U1/${user.id}/$playerId");
         // print(result.body);
         // get the result body which is JSON

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:anjanitek/firebase_options.dart';
 import 'package:anjanitek/home.dart';
 import 'package:anjanitek/no_login_experience2.dart';
+import 'package:anjanitek/utils/globals.dart' as Globals;
 import 'package:anjanitek/utils/shopping_cart.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +17,7 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+  await Globals.loadGlobals(); // restore app wide variables
   runApp(const MyApp());
 
   // const AndroidInitializationSettings initializationSettingsAndroid = AndroidInitializationSettings('@mipmap/ic_launcher');

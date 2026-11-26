@@ -143,9 +143,9 @@ class _DealerDetailsAdminState extends State<DealerDetailsAdmin> with TickerProv
         };
 
       // API call
-      print("${APIUrls.user}${APIUrls.pass}/U4/${widget.dealerUser.id}");
+      // print("${APIUrls.user}${APIUrls.pass}/U4/${widget.dealerUser.id}");
       var result = await get(Uri.parse(APIUrls.getUrl("${APIUrls.user}${APIUrls.pass}/U4/${widget.dealerUser.id}", queryParams)), headers: {"Accept": "application/json"});
-      print(result.body);
+      // print(result.body);
       
       // Decode the JSON string into a Map using the jsonDecode function
       Map<String, dynamic> jsonObject = jsonDecode(result.body);
@@ -1011,7 +1011,7 @@ class _DealerDetailsAdminState extends State<DealerDetailsAdmin> with TickerProv
                           hintText: (mobile.length > 2) ? mobile : 'Phone number',),
                         validator: (value) { // validator function is called on calling form validate() method
                           if (value!.isEmpty) {
-                            print('ok');
+                            // print('ok');
                             return '';
                           }
                           return null;

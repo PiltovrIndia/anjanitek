@@ -38,6 +38,7 @@ import 'package:anjanitek/utils/progress.dart';
 import 'package:anjanitek/utils/show_toast.dart';
 // import 'package:anjanitek/util/show_toast.dart';
 import 'package:anjanitek/utils/constants.dart' as Constants;
+import 'package:anjanitek/utils/globals.dart' as Globals;
 import 'package:anjanitek/utils/utils.dart';
 import 'package:anjanitek/widgets/dealer_search_widget.dart';
 
@@ -233,6 +234,12 @@ class _HomeAdminState extends State<HomeAdmin> with TickerProviderStateMixin {
 
       if (jsonObject['status'] == 200) {
         int isActive = jsonObject['data'] as int;
+        int showStock = jsonObject['stock'] as int? ?? 0;
+
+        // store them as app wide variables, readable from any screen
+        await Globals.setUserStatus(isActive);
+        await Globals.setShowStock(showStock);
+
         if (isActive == 0) {
           // user is not active, logout the user
           showToast(
@@ -1917,7 +1924,7 @@ class _HomeAdminState extends State<HomeAdmin> with TickerProviderStateMixin {
           //   throw 'Could not launch ${showCatalogues[position].documentUrl}';
           // }
         } catch (e) {
-          print(e);
+          // print(e);
         }
       },
       child: Container(

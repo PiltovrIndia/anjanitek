@@ -28,6 +28,7 @@ import 'package:anjanitek/utils/progress.dart';
 import 'package:anjanitek/utils/show_toast.dart';
 // import 'package:anjanitek/util/show_toast.dart';
 import 'package:anjanitek/utils/constants.dart' as Constants;
+import 'package:anjanitek/utils/globals.dart' as Globals;
 import 'package:anjanitek/utils/utils.dart';
 
 
@@ -266,6 +267,12 @@ void openModal() {
         if(jsonObject['status'] == 200){
           
             int isActive = jsonObject['data'] as int;
+            int showStock = jsonObject['stock'] as int? ?? 0;
+
+            // store them as app wide variables, readable from any screen
+            await Globals.setUserStatus(isActive);
+            await Globals.setShowStock(showStock);
+
             if(isActive == 0){
               // user is not active, logout the user
               showToast(context, 'Your account is inactive. Please contact support.', Constants.warning);
@@ -572,7 +579,7 @@ void openModal() {
 
         // API call
         // print("${APIUrls.targets}${APIUrls.pass}/${DateTime.now().year}-${DateTime.now().month}-01/$id");
-        var result = await get(Uri.parse(APIUrls.getUrl("${APIUrls.targets}${APIUrls.pass}/T1/${DateTime.now().year}-${DateTime.now().month}-01/$id", {})), headers: {"Accept": "application/json"});
+        var result = await get(Uri.parse(APIUrls.getUrl("${APIUrls.targets}${APIUrls.pass}/T1/${DateTime.now().year}-${DateTime.now().month.toString().padLeft(2, '0')}-01/$id", {})), headers: {"Accept": "application/json"});
         
         // print(result.body);
         // Decode the JSON string into a Map using the jsonDecode function

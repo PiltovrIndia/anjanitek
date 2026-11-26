@@ -51,7 +51,7 @@ Future<Object> getDesignOfTheDay() async {
   } catch (e) {
     if (kDebugMode) {
       // ignore: avoid_print
-      print('getDesignOfTheDay error: $e');
+      // print('getDesignOfTheDay error: $e');
     }
     rethrow;
   } finally {

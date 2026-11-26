@@ -86,7 +86,7 @@ String randomOTP() {
   for (var i = 0; i < 4; i++) {
     result += chars[rnd.nextInt(chars.length)];
   }
-  print(result);
+  // print(result);
   return result;
 }
 // get objectId
@@ -99,7 +99,7 @@ String randomString(String s) {
   for (var i = 0; i < 9; i++) {
     result += chars[rnd.nextInt(chars.length)];
   }
-  print(s+result);
+  // print(s+result);
   return s+result;
 }
 // get acronym of names
@@ -170,10 +170,13 @@ String getStudentType(int profileUpdated, String type){
 // get formatted datetime
 DateTime getDate(String date){
   // parse UTC time sent by server
-  if(date.contains('T'))
+  if(date.contains('T')) {
     return DateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", 'en_US').parseUTC(date);
-  else {
+  } else if (date.contains(':')) {
     return DateFormat("yyyy-MM-dd HH:mm:ss", 'en_US').parseUTC(date);
+  } else {
+    // date-only strings (e.g. from a SQL DATE column) have no time component
+    return DateFormat("yyyy-MM-dd", 'en_US').parseUTC(date);
   }
 }
 

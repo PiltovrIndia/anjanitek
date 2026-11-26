@@ -31,7 +31,7 @@ class APIUrls {
     static String catalogues = 'api/v2/catalogues/';
     static String products = 'api/v2/products/';
     static String reservations = 'api/v2/reservations/';
-    static String orders = 'api/v2/orders/';
+    static String orders = 'api/v2/orders_test/';
 
     
     

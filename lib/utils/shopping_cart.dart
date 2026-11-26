@@ -154,7 +154,7 @@ class ShoppingCartController extends ChangeNotifier {
     if (productId != null && _productWeightCache.containsKey(productId)) {
       return _productWeightCache[productId] ?? 0;
     }
-    print("Calculating weight for product ${item.product.name} (${item.product.productId}) with tags: ${item.product.tags}");
+    // print("Calculating weight for product ${item.product.name} (${item.product.productId}) with tags: ${item.product.tags}");
 
     final tagIds = item.product.tags
         ?.split(',')
@@ -753,6 +753,7 @@ class _ShoppingCartScreenState extends State<ShoppingCartScreen> {
             .toList(),
         'createdOn': createdOnStr,
       };
+//       print("${APIUrls.orders}${APIUrls.pass}/U4");
 // print(jsonEncode(requestBody));
       var result = await http.post(
         Uri.parse(
@@ -760,7 +761,7 @@ class _ShoppingCartScreenState extends State<ShoppingCartScreen> {
         headers: {"Content-Type": "application/json"},
         body: jsonEncode(requestBody),
       );
-      print(result.body);
+      // print(result.body);
       Map jsonObject;
       try {
         jsonObject = jsonDecode(result.body) as Map;

@@ -386,7 +386,7 @@ class _NotificationsDealer2State extends State<NotificationsDealer2> with Ticker
         Map<String, String> queryParams = {};
 
         // API call
-        print("${APIUrls.messaging}${APIUrls.pass}/0.1/$id/${chatMessage.receiver}/$sentAt/${Uri.encodeComponent(chatMessage.message!)}/0/-/$role");
+        // print("${APIUrls.messaging}${APIUrls.pass}/0.1/$id/${chatMessage.receiver}/$sentAt/${Uri.encodeComponent(chatMessage.message!)}/0/-/$role");
         var result = await get(Uri.parse(APIUrls.getUrl("${APIUrls.messaging}${APIUrls.pass}/0.1/$id/${chatMessage.receiver}/$sentAt/${Uri.encodeComponent(chatMessage.message!)}/0/-/$role", queryParams)), headers: {"Accept": "application/json"});
         // print(result.body);
       

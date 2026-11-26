@@ -1,8 +1,8 @@
 library constants;
 
 const String appVersionFromAPI = 'appVersion';
-const String sc_app_version = '6';
-const String sc_app_version_ios = '6';
+const String sc_app_version = '11';
+const String sc_app_version_ios = '11';
 // const String sc_app_version = '1.0.11';
 // const String sc_app_version_ios = '1.0.5';
 const String app_name = "AnjaniTek";

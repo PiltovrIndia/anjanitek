@@ -528,7 +528,7 @@ class AnjaniTekApp1State extends State<AnjaniTekApp1> {
                     onTap: () async {
                         // await launch('https://www.anjanitiles.com/assets/img/about/anjanitek.mp4');
                         if (!await launchUrl(Uri.parse('https://www.anjanitiles.com/assets/img/about/anjanitek.mp4'), mode: LaunchMode.inAppBrowserView)) {
-                          print('Launched');
+                          // print('Launched');
                         }
                          
                       },
@@ -594,7 +594,7 @@ class AnjaniTekApp1State extends State<AnjaniTekApp1> {
                     onTap: () async {
                         // await launch('https://www.anjanitiles.com/assets/img/about/vennar.mp4');
                         if (!await launchUrl(Uri.parse('https://www.anjanitiles.com/assets/img/about/vennar.mp4'), mode: LaunchMode.inAppBrowserView)) {
-                          print('Launched');
+                          // print('Launched');
                         }
                       },
                     child: 

@@ -933,8 +933,8 @@ class _StockReservationsAdminState extends State<StockReservationsAdmin> {
                                           'rejected') {
                                     path = 'U3.1';
                                   }
-                                  print(
-                                      "${APIUrls.reservations}${APIUrls.pass}/$path/${reservation.id}/Rejected/0/${reservation.userId}/$expiryStr");
+                                  // print(
+                                  //     "${APIUrls.reservations}${APIUrls.pass}/$path/${reservation.id}/Rejected/0/${reservation.userId}/$expiryStr");
                                   final result = await get(
                                     Uri.parse(APIUrls.getUrl(
                                         "${APIUrls.reservations}${APIUrls.pass}/$path/${reservation.id}/Rejected/0/${reservation.userId}/$expiryStr",

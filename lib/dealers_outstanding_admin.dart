@@ -46,6 +46,10 @@ class _OutstandingDealersState extends State<OutstandingDealers> {
   List<Dealers> _filteredDealers = [];
   List<Invoices> invoicesList = [];
   List<OutstandingDealersModal> outstandingDealersList = [];
+  // list actually rendered, after applying the dealer name search
+  List<OutstandingDealersModal> filteredOutstandingDealers = [];
+  TextEditingController dealerSearchController = TextEditingController();
+  String dealerSearchPrompt = '';
   DateTime now = new DateTime.now();
   TextEditingController _textFieldController = TextEditingController();
   TextEditingController searchTextController = TextEditingController();
@@ -69,6 +73,21 @@ class _OutstandingDealersState extends State<OutstandingDealers> {
     
   }
 
+
+  // filter the consolidated dealers list by dealer name (account name)
+  void _filterOutstandingDealers() {
+    String query = dealerSearchPrompt.trim().toLowerCase();
+
+    if (query.isEmpty) {
+      filteredOutstandingDealers = List<OutstandingDealersModal>.from(outstandingDealersList);
+    } else {
+      filteredOutstandingDealers = outstandingDealersList.where((dealer) {
+        String accountName = (dealer.accountName ?? '').toLowerCase();
+        String dealerId = (dealer.dealerId ?? '').toLowerCase();
+        return accountName.contains(query) || dealerId.contains(query);
+      }).toList();
+    }
+  }
 
   void _onSearchChanged() {
     String query = searchTextController.text.toLowerCase();
@@ -194,7 +213,10 @@ class _OutstandingDealersState extends State<OutstandingDealers> {
 
                 // consolidated dealer list
                 outstandingDealersList = dealersMap.values.toList();
-              
+
+                // re-apply the active search on the fresh data
+                _filterOutstandingDealers();
+
               isLoading = false;
               isDataAvailable = true;
 
@@ -284,15 +306,52 @@ class _OutstandingDealersState extends State<OutstandingDealers> {
 
                 sizedBox(4),
                 isSearchResultEmpty ? Text('No matching requests!', style: GoogleFonts.inter(textStyle: Theme.of(context).textTheme.bodySmall )) : sizedBox(0),
-                
+
             ],),
+
+            // search on dealer name
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: TextField(
+                controller: dealerSearchController,
+                textInputAction: TextInputAction.search,
+                onChanged: (value) {
+                  setState(() {
+                    dealerSearchPrompt = value;
+                    _filterOutstandingDealers();
+                  });
+                },
+                style: GoogleFonts.inter(textStyle: Theme.of(context).textTheme.bodyMedium),
+                decoration: InputDecoration(
+                  hintText: 'Search dealer name...',
+                  isDense: true,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8.0),
+                  ),
+                  prefixIcon: const Icon(Icons.search),
+                  suffixIcon: dealerSearchPrompt.isNotEmpty
+                    ? IconButton(
+                        icon: const Icon(Icons.clear),
+                        onPressed: () {
+                          setState(() {
+                            dealerSearchPrompt = '';
+                            dealerSearchController.clear();
+                            _filterOutstandingDealers();
+                          });
+                        },
+                      )
+                    : null,
+                ),
+              ),
+            ),
+            sizedBox(4),
             
             
           
           Expanded(
             child: 
             
-            outstandingDealersList.isEmpty ? 
+            filteredOutstandingDealers.isEmpty ?
                   // Container(
                   //   alignment: Alignment.center,
                   //   child: styledText(emptyStateMsg, Constants.body2, Constants.darkbg),
@@ -316,7 +375,10 @@ class _OutstandingDealersState extends State<OutstandingDealers> {
                               child: const Icon(PhosphorIconsRegular.userFocus, color: Colors.black38, size: 48,),
                           ),
                         sizedBox(8),
-                        
+                        dealerSearchPrompt.isNotEmpty
+                          ? Text('No dealers match "$dealerSearchPrompt"', textAlign: TextAlign.center, style: GoogleFonts.inter(textStyle: Theme.of(context).textTheme.bodyMedium, color: Colors.black45),)
+                          : sizedBox(0),
+
                   ],) : const AppProgress(height: 30, width: 30,))
                   : 
                   RefreshIndicator(
@@ -326,7 +388,7 @@ class _OutstandingDealersState extends State<OutstandingDealers> {
                           controller: scrollController,
                           scrollDirection: Axis.vertical,
                           // itemCount: dealersList.length,
-                          itemCount: outstandingDealersList.length,
+                          itemCount: filteredOutstandingDealers.length,
                           itemBuilder: (context, position){
                             
                             return Container(
@@ -362,7 +424,7 @@ class _OutstandingDealersState extends State<OutstandingDealers> {
                         // ),
               ),
           ),
-          (outstandingDealersList.isNotEmpty && isLoading) ? const AppProgress(height: 30, width: 30,) : const SizedBox(height: 0,),
+          (filteredOutstandingDealers.isNotEmpty && isLoading) ? const AppProgress(height: 30, width: 30,) : const SizedBox(height: 0,),
           
         ],
       ),
@@ -379,7 +441,7 @@ Widget userItemCard(int position, BuildContext context1){
     onTap: () => 
         // pass the selected dealer id
         // get the dealer details and show for the selected invoice in the next screen
-        Navigator.push(context, MaterialPageRoute(builder: (context) => DealerDetails(adminId!, name!, outstandingDealersList[position].dealerId!, outstandingDealersList[position].accountName!))
+        Navigator.push(context, MaterialPageRoute(builder: (context) => DealerDetails(adminId!, name!, filteredOutstandingDealers[position].dealerId!, filteredOutstandingDealers[position].accountName!))
       ),
         
   child: 
@@ -423,19 +485,19 @@ Widget userItemCard(int position, BuildContext context1){
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: <Widget>[
 
-                                        Text(outstandingDealersList[position].accountName!, style: GoogleFonts.montserrat(textStyle: Theme.of(context).textTheme.bodyLarge, decorationStyle: TextDecorationStyle.dotted, decoration: TextDecoration.underline, fontWeight: FontWeight.w600 )),
+                                        Text(filteredOutstandingDealers[position].accountName!, style: GoogleFonts.montserrat(textStyle: Theme.of(context).textTheme.bodyLarge, decorationStyle: TextDecorationStyle.dotted, decoration: TextDecoration.underline, fontWeight: FontWeight.w600 )),
                                         sizedBox(4),
-                                        Text(outstandingDealersList[position].dealerId!, style: GoogleFonts.inter(textStyle: Theme.of(context).textTheme.bodyMedium,)),
+                                        Text(filteredOutstandingDealers[position].dealerId!, style: GoogleFonts.inter(textStyle: Theme.of(context).textTheme.bodyMedium,)),
                                         sizedBox(8),
                                         Column(
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               // Text(DateFormat('d-MMM-y', 'en_US').format(getDate(invoicesList[position].invoiceDate!)) , style: GoogleFonts.inter(textStyle: Theme.of(context).textTheme.bodyLarge, color: Colors.black, fontWeight: FontWeight.w600, fontSize: 14), overflow: TextOverflow.ellipsis, maxLines: 2, softWrap: true, ),
-                                              Text('₹ ${NumberFormat("#,##,##0.00", "en_IN").format(outstandingDealersList[position].amount!.toDouble())}', style: GoogleFonts.montserrat(textStyle: Theme.of(context).textTheme.bodyLarge, fontSize: 18, letterSpacing: 1.2, fontWeight: FontWeight.bold, color: Colors.red)),
+                                              Text('₹ ${NumberFormat("#,##,##0.00", "en_IN").format(filteredOutstandingDealers[position].amount!.toDouble())}', style: GoogleFonts.montserrat(textStyle: Theme.of(context).textTheme.bodyLarge, fontSize: 18, letterSpacing: 1.2, fontWeight: FontWeight.bold, color: Colors.red)),
                                               // Text('Pending' , style: GoogleFonts.inter(textStyle: Theme.of(context).textTheme.bodySmall, height: 1.5), overflow: TextOverflow.ellipsis, maxLines: 2, softWrap: true, ),
                                             ],
                                           ),
-                                          // Text(DateFormat('d-MMM-y', 'en_US').format(getDate(outstandingDealersList[position].expiryDate!)) , style: GoogleFonts.inter(textStyle: Theme.of(context).textTheme.bodyLarge, color: Colors.red, fontWeight: FontWeight.w500, fontSize: 14), overflow: TextOverflow.ellipsis, maxLines: 2, softWrap: true, ),
+                                          // Text(DateFormat('d-MMM-y', 'en_US').format(getDate(filteredOutstandingDealers[position].expiryDate!)) , style: GoogleFonts.inter(textStyle: Theme.of(context).textTheme.bodyLarge, color: Colors.red, fontWeight: FontWeight.w500, fontSize: 14), overflow: TextOverflow.ellipsis, maxLines: 2, softWrap: true, ),
                                             // Text('Due date' , style: GoogleFonts.inter(textStyle: Theme.of(context).textTheme.bodySmall, height: 1.5), overflow: TextOverflow.ellipsis, maxLines: 2, softWrap: true, ),
                                           sizedBox(4),    
                                       ],

@@ -151,9 +151,9 @@ class _LedgerAdminState extends State<LedgerAdmin> with TickerProviderStateMixin
           };
 
         // API call
-        print("${APIUrls.ledger}${APIUrls.pass}/1/${DateFormat('yyyy-MM-dd HH:mm:ss', 'en_US').format(fromDate)}/${DateFormat('yyyy-MM-dd HH:mm:ss', 'en_US').format(toDate)}/$offset");
+        // print("${APIUrls.ledger}${APIUrls.pass}/1/${DateFormat('yyyy-MM-dd HH:mm:ss', 'en_US').format(fromDate)}/${DateFormat('yyyy-MM-dd HH:mm:ss', 'en_US').format(toDate)}/$offset");
         var result = await get(Uri.parse(APIUrls.getUrl("${APIUrls.ledger}${APIUrls.pass}/1/${DateFormat('yyyy-MM-dd HH:mm:ss', 'en_US').format(fromDate)}/${DateFormat('yyyy-MM-dd HH:mm:ss', 'en_US').format(toDate)}/$offset", queryParams)), headers: {"Accept": "application/json"});
-        print(result.body);
+        // print(result.body);
         // Decode the JSON string into a Map using the jsonDecode function
         var jsonString = jsonDecode(result.body); 
         
@@ -170,7 +170,7 @@ class _LedgerAdminState extends State<LedgerAdmin> with TickerProviderStateMixin
             if(invoicesData.isNotEmpty){
               // convert to list
               paymentsList = invoicesData.map<Payments>((json) => Payments.fromJson(json)).toList();
-              print(paymentsList);
+              // print(paymentsList);
               
               setState(() {
                 // Get new user data

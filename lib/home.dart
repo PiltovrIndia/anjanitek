@@ -427,9 +427,12 @@ class _HomePageState extends State<HomePage> {
                 children: _pages!,
               ),
       ),
-      bottomNavigationBar: _isIosPlatform
-          ? _buildIosBottomNavigation()
-          : _buildDefaultBottomNavigation(context),
+      // destinations load async; BottomNavigationBar requires at least 2 items
+      bottomNavigationBar: (_pages == null || destinations.length < 2)
+          ? null
+          : _isIosPlatform
+              ? _buildIosBottomNavigation()
+              : _buildDefaultBottomNavigation(context),
     );
   }
 }
